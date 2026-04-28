@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *)",
+      "WebFetch(domain:odin-website-wine.vercel.app)",
+      "Bash(grep -oE 'class=\"[^\"]{0,300}\"')",
+      "Bash(npx tsc *)",
+      "Bash(python3 *)",
+      "Bash(grep -v \"^$\")"
+    ]
+  }
+}

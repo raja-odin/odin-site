@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/* ─── ODIN Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --odin-purple:        #7F30D9;
+  --odin-purple-mid:    #6A4DE9;
+  --odin-blue:          #366BFF;
+  --odin-blue-light:    #4F7AFF;
+  --odin-text:          #0a0a0a;
+  --odin-text-dark:     #171A1F;
+  --odin-text-muted:    #55525B;
+  --odin-text-heading:  #262626;
+
+  /* Section backgrounds */
+  --bg-white:     #ffffff;
+  --bg-lavender:  #f7f3ff;
+  --bg-blue:      #edf6ff;
+  --bg-card:      #fbf8ff;
+
+  /* Gradient */
+  --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f7f3ff 45%, #edf6ff 100%);
+
+  /* Shadows */
+  --shadow-card:   0 24px 70px -54px rgba(127,48,217,0.28);
+  --shadow-card-sm:0 18px 58px -44px rgba(127,48,217,0.24);
+  --shadow-btn:    0 0 0 1px rgba(231,221,248,0.45), 0 10px 28px -24px rgba(127,48,217,0.2);
+  --shadow-badge:  inset 0 0 0 1px rgba(127,48,217,0.08), 0 10px 26px -22px rgba(127,48,217,0.2);
+
+  --font-sans: var(--font-geist-sans);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html  { scroll-behavior: smooth; }
+body  {
+  background: #ffffff;
+  color: var(--odin-text);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────────────────── */
+.text-muted  { color: var(--odin-text-muted); }
+.text-brand  { color: var(--odin-purple); }
+
+/* ─── Gradient text ──────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7F30D9 0%, #6A4DE9 50%, #366BFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+.navbar-surface {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f3ff 45%, #edf6ff 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(127,48,217,0.06);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(to right, #366BFF, #6A4DE9, #7F30D9);
+  box-shadow: 0 20px 40px -16px rgba(127,48,217,0.35), 0 0 0 0 rgba(127,48,217,0);
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 24px 48px -16px rgba(127,48,217,0.45);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0a0a0a;
+  background: rgba(255,255,255,0.8);
+  box-shadow: inset 0 0 0 1px rgba(231,221,248,0.45), 0 10px 28px -24px rgba(127,48,217,0.2);
+  transition: color 0.2s, transform 0.2s;
+}
+.btn-secondary:hover {
+  color: #7F30D9;
+  transform: translateY(-1px);
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────────── */
+.card-premium {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 28px;
+  box-shadow: 0 24px 70px -54px rgba(127,48,217,0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 80px -40px rgba(127,48,217,0.36);
+}
+
+.card-inner {
+  background: linear-gradient(135deg, #ffffff 0%, #fbf8ff 58%, #f3f8ff 100%);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: inset 0 0 0 1px rgba(127,48,217,0.08);
+}
+
+/* ─── Section label ──────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #7F30D9;
+}
+
+/* ─── Badge pill ─────────────────────────────────────────────────────────── */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.8);
+  box-shadow: inset 0 0 0 1px rgba(127,48,217,0.08), 0 10px 26px -22px rgba(127,48,217,0.2);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #7F30D9;
+}
+
+/* ─── Step badge ─────────────────────────────────────────────────────────── */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: rgba(127,48,217,0.08);
+  font-size: 14px;
+  font-weight: 700;
+  color: #7F30D9;
+}
+
+/* ─── Gradient bar (CTA button inner shine) ──────────────────────────────── */
+.gradient-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, #366BFF, #7F30D9);
+  opacity: 0.6;
+}
+
+/* ─── Scroll progress dot ────────────────────────────────────────────────── */
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(127,48,217,0.2);
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+.progress-dot.active {
+  width: 8px;
+  height: 32px;
+  border-radius: 4px;
+  background: #7F30D9;
+  box-shadow: 0 0 12px rgba(127,48,217,0.4);
+}
+
+/* ─── Canvas (hero overlay) ──────────────────────────────────────────────── */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.98;
+}
+
+.hero-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(245, 242, 255, 0.34) 100%
+  );
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(127, 48, 217, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(54, 107, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, black 48%, transparent 92%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas {
+    opacity: 0.5;
+  }
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1);   opacity: 0.6; }
+  50%       { transform: scale(1.12); opacity: 0.3; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.animate-fade-up  { animation: fade-up 0.7s ease both; }
+.animate-float    { animation: float 6s ease-in-out infinite; }
+
+/* ─── Bubble shimmer ─────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(127,48,217,0) 0%,
+    rgba(127,48,217,0.12) 50%,
+    rgba(127,48,217,0) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* ─── Section alternating backgrounds ───────────────────────────────────── */
+.bg-hero   { background: linear-gradient(135deg, #ffffff 0%, #f7f3ff 45%, #edf6ff 100%); }
+.bg-odin-lavender { background: #f7f3ff; }
+.bg-odin-blue     { background: #edf6ff; }
+.bg-odin-white    { background: #ffffff; }
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection { background: rgba(127,48,217,0.15); color: #0a0a0a; }
+
+/* ─── Marquee (TrustBar) ─────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Gradient border button ─────────────────────────────────────────────── */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7F30D9;
+  background: rgba(127,48,217,0.06);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-ghost:hover { background: rgba(127,48,217,0.12); }
+
+/* ─── Tab active indicator ───────────────────────────────────────────────── */
+.tab-active {
+  color: #7F30D9;
+  background: rgba(127,48,217,0.08);
+  box-shadow: inset 0 0 0 1px rgba(127,48,217,0.18);
+}
+
+/* ─── Dark section gradient (Metrics) ───────────────────────────────────── */
+.bg-dark-gradient {
+  background: linear-gradient(135deg, #12003a 0%, #0b1540 50%, #080d1e 100%);
+}
+
+/* ─── Orbit rings (Integrations) ────────────────────────────────────────── */
+.orbit-pulse {
+  animation: orbit-pulse 3s ease-in-out infinite;
+}
+@keyframes orbit-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(127,48,217,0.3); }
+  50%       { box-shadow: 0 0 0 16px rgba(127,48,217,0); }
+}
