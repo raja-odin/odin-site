@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BrandLogoFrame, BrandName, OdinCoreTile } from "./BrandIcons";
 
 const frames = [
   {
@@ -51,18 +52,12 @@ const easing = [0.22, 1, 0.36, 1] as [number, number, number, number];
 /* ─── Visual panels ──────────────────────────────────────────────────────── */
 
 function ConnectVisual() {
-  const icons = ["Slack", "Gmail", "CRM", "ERP", "Sheets", "DB"];
+  const icons: BrandName[] = ["slack", "gmail", "salesforce", "erp", "sheets", "database"];
   return (
     <div className="flex items-center justify-center h-full w-full">
       <div className="relative w-56 h-56">
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative">
-            <div
-              className="relative z-10 h-14 w-14 rounded-2xl flex items-center justify-center text-white font-black text-base"
-              style={{ background: "linear-gradient(135deg, #366BFF, #6A4DE9, #7F30D9)", boxShadow: "0 8px 28px -8px rgba(127,48,217,0.5)" }}
-            >O</div>
-            <div className="absolute inset-0 rounded-2xl blur-xl scale-150" style={{ background: "rgba(127,48,217,0.15)" }} />
-          </div>
+          <OdinCoreTile size={58} logoClassName="h-8 w-8" />
         </div>
         {icons.map((name, i) => {
           const angle = (i / icons.length) * 360;
@@ -78,13 +73,7 @@ function ConnectVisual() {
               className="absolute top-1/2 left-1/2"
               style={{ marginLeft: x - 20, marginTop: y - 20 }}
             >
-              <div
-                className="h-10 w-10 rounded-xl flex items-center justify-center text-[10px] font-bold text-[#7F30D9]"
-                style={{
-                  background: "linear-gradient(135deg, #ffffff 0%, #fbf8ff 58%, #f3f8ff 100%)",
-                  boxShadow: "inset 0 0 0 1px rgba(127,48,217,0.1), 0 4px 12px -4px rgba(127,48,217,0.15)",
-                }}
-              >{name}</div>
+              <BrandLogoFrame name={name} size={42} />
             </motion.div>
           );
         })}
@@ -139,10 +128,7 @@ function LaunchVisual() {
   return (
     <div className="flex items-center justify-center h-full w-full">
       <div className="flex flex-col items-center gap-4">
-        <div
-          className="h-12 w-12 rounded-2xl flex items-center justify-center text-white font-black"
-          style={{ background: "linear-gradient(135deg, #366BFF, #6A4DE9, #7F30D9)", boxShadow: "0 8px 24px -8px rgba(127,48,217,0.4)" }}
-        >O</div>
+        <OdinCoreTile size={54} logoClassName="h-7 w-7" />
         <div className="grid grid-cols-2 gap-3">
           {agents.map((a, i) => (
             <motion.div
@@ -233,7 +219,7 @@ function MeasureVisual() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: i * 0.12 + 0.3 }}
-              className="text-xl font-black text-[#7F30D9]"
+              className="text-xl font-semibold text-[#7F30D9]"
             >{m.value}</motion.span>
           </motion.div>
         ))}
@@ -311,7 +297,7 @@ export default function StickyProcess() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.08, ease: easing }}
-              className="text-[clamp(1.8rem,3.8vw,44px)] font-bold leading-tight tracking-[-0.025em] text-[#0a0a0a]"
+              className="type-section-title text-[#171A1F]"
             >
               From disconnected tools to{" "}
               <span className="gradient-text">autonomous execution</span>
@@ -353,11 +339,11 @@ export default function StickyProcess() {
                       </span>
                     </div>
 
-                    <h3 className="text-[clamp(1.5rem,3vw,36px)] font-bold leading-tight tracking-[-0.02em] text-[#0a0a0a]">
+                    <h3 className="text-[clamp(1.5rem,3vw,36px)] font-semibold leading-tight tracking-[-0.025em] text-[#171A1F]">
                       {frames[active].headline}
                     </h3>
 
-                    <p className="text-[17px] text-[#55525B] leading-relaxed max-w-[480px]">
+                    <p className="type-section-copy max-w-[480px]">
                       {frames[active].copy}
                     </p>
 

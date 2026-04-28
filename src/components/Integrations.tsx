@@ -2,33 +2,32 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { BrandLogoFrame, BrandName, OdinCoreTile } from "./BrandIcons";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const innerTools = [
-  { name: "Slack",       abbr: "Sl", color: "#4A154B" },
-  { name: "Gmail",       abbr: "Gm", color: "#EA4335" },
-  { name: "WhatsApp",    abbr: "WA", color: "#25D366" },
-  { name: "HubSpot",     abbr: "Hs", color: "#FF7A59" },
-  { name: "Salesforce",  abbr: "Sf", color: "#00A1E0" },
-  { name: "Sheets",      abbr: "Sh", color: "#0F9D58" },
+const innerTools: ToolItem[] = [
+  { name: "slack" },
+  { name: "gmail" },
+  { name: "whatsapp" },
+  { name: "hubspot" },
+  { name: "salesforce" },
+  { name: "sheets" },
 ];
 
-const outerTools = [
-  { name: "Zapier",   abbr: "Zp", color: "#FF4A00" },
-  { name: "Notion",   abbr: "No", color: "#000000" },
-  { name: "Jira",     abbr: "Ji", color: "#0052CC" },
-  { name: "Stripe",   abbr: "St", color: "#635BFF" },
-  { name: "Zendesk",  abbr: "Zd", color: "#03363D" },
-  { name: "MS Teams", abbr: "Te", color: "#464EB8" },
-  { name: "Asana",    abbr: "As", color: "#FC636B" },
-  { name: "Airtable", abbr: "At", color: "#18BFFF" },
+const outerTools: ToolItem[] = [
+  { name: "zapier" },
+  { name: "notion" },
+  { name: "jira" },
+  { name: "stripe" },
+  { name: "zoom" },
+  { name: "microsoft-teams" },
+  { name: "shopify" },
+  { name: "airtable" },
 ];
 
 interface ToolItem {
-  name: string;
-  abbr: string;
-  color: string;
+  name: BrandName;
 }
 
 function OrbitRing({
@@ -69,18 +68,10 @@ function OrbitRing({
             style={{ left: x - half, top: y - half }}
             animate={{ rotate: clockwise ? -360 : 360 }}
             transition={{ duration, repeat: Infinity, ease: "linear" }}
+            whileHover={{ scale: 1.08 }}
             title={tool.name}
           >
-            <div
-              className="flex items-center justify-center rounded-xl text-[10px] font-black text-white shadow-md"
-              style={{
-                width: iconSize,
-                height: iconSize,
-                background: tool.color,
-              }}
-            >
-              {tool.abbr}
-            </div>
+            <BrandLogoFrame name={tool.name} size={iconSize} />
           </motion.div>
         );
       })}
@@ -114,7 +105,7 @@ export default function Integrations() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.62, delay: 0.08, ease }}
-            className="text-[clamp(2rem,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+            className="type-section-title text-[#171A1F]"
           >
             Connects with everything{" "}
             <span className="gradient-text">your team already uses</span>
@@ -123,9 +114,9 @@ export default function Integrations() {
             initial={{ opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed"
+            className="mt-4 type-section-copy"
           >
-            140+ native integrations. No middleware. No engineering sprints. Connect in minutes.
+            200+ native integrations. No middleware. No engineering sprints. Connect in minutes.
           </motion.p>
         </div>
 
@@ -145,19 +136,13 @@ export default function Integrations() {
 
           {/* Center ODIN node */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="relative">
-              <div
-                className="orbit-pulse h-20 w-20 rounded-2xl flex items-center justify-center text-white text-2xl font-black"
-                style={{ background: "linear-gradient(135deg, #366BFF, #6A4DE9, #7F30D9)", boxShadow: "0 12px 40px -12px rgba(127,48,217,0.55)" }}
-              >
-                O
-              </div>
-              {/* Glow */}
-              <div
-                className="absolute inset-0 rounded-2xl blur-2xl scale-150 opacity-40"
-                style={{ background: "linear-gradient(135deg, #366BFF, #7F30D9)" }}
-              />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              transition={{ duration: 0.55, delay: 0.32, ease }}
+            >
+              <OdinCoreTile size={80} logoClassName="h-11 w-11" />
+            </motion.div>
           </div>
         </motion.div>
 
@@ -169,7 +154,7 @@ export default function Integrations() {
           className="mt-12 flex flex-col items-center gap-5"
         >
           <div className="flex flex-wrap justify-center gap-3">
-            {["140+ Integrations", "No-code setup", "Real-time sync", "Enterprise APIs"].map((item) => (
+            {["200+ Integrations", "No-code setup", "Real-time sync", "Enterprise APIs"].map((item) => (
               <span
                 key={item}
                 className="rounded-full px-4 py-2 text-[13px] font-semibold text-[#55525B]"

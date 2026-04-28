@@ -68,7 +68,7 @@ export default function Navbar() {
           </a>
           <a
             href="#"
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-bold text-white transition hover:opacity-90"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-semibold tracking-[-0.01em] text-white transition hover:opacity-90"
             style={{
               background: "linear-gradient(to bottom right, #366BFF, #4F7AFF)",
               boxShadow: "0 4px 14px -4px rgba(127,48,217,0.35)",
@@ -118,7 +118,7 @@ export default function Navbar() {
                 <a href="#" className="px-3 py-2.5 text-sm font-medium text-[#55525B]">Login</a>
                 <a
                   href="#"
-                  className="flex items-center justify-center h-10 rounded-xl text-sm font-bold text-white"
+                  className="flex h-10 items-center justify-center rounded-xl text-sm font-semibold tracking-[-0.01em] text-white"
                   style={{ background: "linear-gradient(to right, #366BFF, #6A4DE9, #7F30D9)" }}
                 >
                   Sign Up

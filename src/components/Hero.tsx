@@ -52,7 +52,7 @@ export default function Hero() {
             {/* Headline */}
             <motion.h1
               {...fade(0.08)}
-              className="text-[clamp(2.6rem,5.5vw,72px)] font-bold leading-[1.06] tracking-[-0.035em] text-[#0a0a0a]"
+              className="type-hero text-[#171A1F]"
             >
               Your AI Workforce.{" "}
               <span className="gradient-text">Running Your Business.</span>
@@ -61,7 +61,7 @@ export default function Hero() {
             {/* Sub-headline */}
             <motion.p
               {...fade(0.16)}
-              className="mx-auto mt-6 max-w-2xl text-[clamp(1rem,2vw,19px)] font-semibold leading-relaxed tracking-[-0.01em] text-[#262626]"
+              className="mx-auto mt-6 max-w-2xl type-section-copy text-[#55525B]"
             >
               Deploy AI agents that do more than respond. They execute workflows,
               automate operations, and create measurable business outcomes across every system.
@@ -70,7 +70,7 @@ export default function Hero() {
             {/* Support line */}
             <motion.p
               {...fade(0.22)}
-              className="mt-3 max-w-xl text-[15px] text-[#55525B] leading-relaxed"
+              className="mt-4 max-w-xl type-card-copy"
             >
               From support to sales to operations — ODIN turns natural language into execution.
             </motion.p>
@@ -95,36 +95,8 @@ export default function Hero() {
                 See It In Action
               </a>
             </motion.div>
-
-            {/* Trust bar */}
-            <motion.div {...fade(0.42)} className="mt-20 flex flex-col items-center gap-5">
-              <p className="section-label opacity-50">Trusted by forward-thinking teams</p>
-              <div
-                className="mx-auto rounded-3xl px-7 py-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3"
-                style={{
-                  background: "rgba(255,255,255,0.75)",
-                  boxShadow: "0 24px 70px -42px rgba(127,48,217,0.12)",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                {["Meridian", "Nexus AI", "Orbital", "Stratus", "Pulse Co", "Vanta"].map((name) => (
-                  <span key={name} className="text-[13px] font-semibold text-[#55525B]/60 tracking-wide">
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
           </div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="section-label opacity-30 text-[10px]">Scroll</span>
-        <div className="w-px h-7 bg-gradient-to-b from-[rgba(127,48,217,0.25)] to-transparent" />
-      </motion.div>
     </section>
   );
 }

@@ -82,7 +82,7 @@ export default function FinalCTA() {
             transition={{ duration: 2, repeat: Infinity }}
             className="h-2 w-2 rounded-full bg-emerald-500"
           />
-          <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#7F30D9]">
+          <span className="section-label">
             Deploy in under 7 days
           </span>
         </motion.div>
@@ -92,7 +92,7 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.68, delay: 0.08, ease }}
-          className="text-[clamp(2.4rem,5.5vw,64px)] font-black tracking-[-0.04em] leading-[1.04] text-[#0a0a0a] max-w-4xl"
+          className="type-hero max-w-4xl text-[#171A1F]"
         >
           Build your AI workforce{" "}
           <span className="gradient-text">today</span>
@@ -103,7 +103,7 @@ export default function FinalCTA() {
           initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.65, delay: 0.16, ease }}
-          className="mt-5 max-w-xl text-[18px] text-[#55525B] leading-relaxed"
+          className="mt-5 max-w-xl type-section-copy"
         >
           Join 500+ teams that have replaced manual work with intelligent
           execution. No engineering required.
@@ -116,7 +116,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.24, ease }}
           className="mt-10 flex flex-col sm:flex-row items-center gap-4"
         >
-          <a href="#" className="btn-primary group min-w-[220px] h-[54px]">
+          <a href="#" className="btn-primary group min-w-[220px]">
             Get Started Free
             <svg
               className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
@@ -132,7 +132,7 @@ export default function FinalCTA() {
               />
             </svg>
           </a>
-          <a href="#" className="btn-secondary min-w-[200px] h-[54px]">
+          <a href="#" className="btn-secondary min-w-[200px]">
             <svg
               className="h-4 w-4 text-[#7F30D9]"
               fill="none"

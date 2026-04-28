@@ -1,41 +1,114 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Logo from "./Logo";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 const links = {
-  Product: [
-    "AI Agents", "Smart Tables", "Knowledge Base",
-    "AI Chatbots", "Automations", "Integrations", "Pricing", "Changelog",
-  ],
-  Solutions: [
-    "Sales Automation", "HR Workflows", "Support Agents",
-    "Operations", "IT Helpdesk", "Enterprise",
-  ],
-  Company: [
-    "About Us", "Blog", "Careers", "Press", "Partners", "Contact",
+  Features: [
+    "On Premise",
+    "Chat Support",
+    "Automator",
+    "Agents",
+    "AI Notetaker",
+    "Knowledge Base",
+    "Chatbot Builder",
+    "Conversational AI",
   ],
   Resources: [
-    "Documentation", "API Reference", "Case Studies",
-    "Webinars", "Community", "Status",
+    "Blog",
+    "Case Studies",
+    "Guides",
+    "APIs",
+    "Pricing",
+    "Partners",
+    "Updates",
   ],
-  Legal: [
-    "Privacy Policy", "Terms of Service", "Security",
-    "Cookie Policy", "GDPR", "DPA",
+  Company: [
+    "Home",
+    "Contact Us",
+    "Privacy Policy",
+    "Terms of Service",
+    "Cookie Policy",
+    "Careers",
+    "DPA",
   ],
 };
 
-function SocialIcon({ children, href }: { children: React.ReactNode; href: string }) {
+const social = [
+  {
+    label: "X",
+    icon: (
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    ),
+  },
+  {
+    label: "Instagram",
+    icon: (
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="3.6" />
+        <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  {
+    label: "Facebook",
+    icon: (
+      <path d="M14 8.4V6.9c0-.7.4-1.1 1.2-1.1h1.6V3.2c-.8-.1-1.6-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.1v1.3H7.6v3h2.7V21H14v-9.6h2.6l.4-3H14Z" />
+    ),
+  },
+  {
+    label: "LinkedIn",
+    icon: (
+      <path d="M5.5 8.6H9V20H5.5V8.6ZM7.2 3.1a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM11.2 8.6h3.3v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3V20h-3.5v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20h-3.5V8.6Z" />
+    ),
+  },
+  {
+    label: "TikTok",
+    icon: (
+      <path d="M15.9 3.2c.3 2.2 1.6 3.5 3.8 3.7v3.1a7.1 7.1 0 0 1-3.7-1.1v5.9c0 3-2 5.2-5.1 5.2-2.8 0-4.8-1.9-4.8-4.5 0-2.9 2.4-4.8 5.5-4.5v3.1c-1.4-.2-2.3.4-2.3 1.4 0 .9.7 1.5 1.7 1.5 1.2 0 1.8-.7 1.8-2V3.2h3.1Z" />
+    ),
+  },
+];
+
+function UtilityLink({
+  children,
+  icon,
+}: {
+  children: React.ReactNode;
+  icon: React.ReactNode;
+}) {
   return (
     <a
-      href={href}
-      className="h-9 w-9 rounded-xl flex items-center justify-center text-white/40 transition-all duration-200 hover:text-white hover:bg-white/08"
-      style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.07)" }}
+      href="#"
+      className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[12px] font-medium text-[#55525B] transition-colors duration-200 hover:text-[#7F30D9]"
     >
+      <span className="text-[#7F30D9]/70">{icon}</span>
       {children}
+    </a>
+  );
+}
+
+function SocialIcon({ children, label }: { children: React.ReactNode; label: string }) {
+  return (
+    <a
+      href="#"
+      aria-label={label}
+      className="flex h-9 w-9 items-center justify-center rounded-xl text-[#55525B]/70 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#7F30D9]"
+      style={{ boxShadow: "inset 0 0 0 1px rgba(127,48,217,0.10), 0 8px 24px -20px rgba(15,23,42,0.24)" }}
+    >
+      <svg
+        className="h-4 w-4"
+        fill="currentColor"
+        viewBox="0 0 24 24"
+        stroke={label === "Instagram" ? "currentColor" : "none"}
+        strokeWidth={label === "Instagram" ? 1.7 : undefined}
+      >
+        {children}
+      </svg>
     </a>
   );
 }
@@ -43,124 +116,108 @@ function SocialIcon({ children, href }: { children: React.ReactNode; href: strin
 export default function Footer() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [email, setEmail] = useState("");
 
   return (
     <footer
       ref={ref}
-      className="w-full bg-[#0a0a0f] text-white pt-20 pb-8 px-4 sm:px-6 lg:px-10 relative overflow-hidden"
+      className="relative w-full overflow-hidden px-4 pt-[90px] pb-12 sm:px-6 lg:px-10"
+      style={{
+        background:
+          "linear-gradient(180deg, #ffffff 0%, #fbf8ff 46%, #f8fafc 100%)",
+      }}
     >
-      {/* Subtle top glow */}
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[300px] w-[800px]"
-        style={{ background: "radial-gradient(ellipse at top, rgba(127,48,217,0.10) 0%, transparent 65%)" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(127,48,217,0.16)] to-transparent"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute left-1/2 top-16 h-[360px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-[110px]"
+        style={{ background: "radial-gradient(circle, rgba(127,48,217,0.10) 0%, rgba(54,107,255,0.05) 42%, transparent 70%)" }}
+        aria-hidden
       />
 
       <div className="relative mx-auto max-w-[1280px]">
-
-        {/* Top row: brand + newsletter */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease }}
-          className="flex flex-col lg:flex-row justify-between gap-10 pb-14 border-b border-white/06"
+          transition={{ duration: 0.65, ease }}
+          className="grid gap-12 lg:grid-cols-[minmax(260px,360px)_1fr] lg:gap-20"
         >
-          {/* Brand */}
-          <div className="max-w-xs">
-            <div className="mb-4">
-              <Logo className="h-7 w-auto" variant="light" />
-            </div>
-            <p className="text-[13.5px] text-white/40 leading-relaxed">
-              The AI Workforce Platform. Deploy agents that execute workflows, automate operations, and drive measurable business outcomes.
-            </p>
+          <div className="flex flex-col items-start">
+            <Logo className="h-7 w-auto" />
 
-            {/* Social icons */}
-            <div className="flex gap-2 mt-5">
-              <SocialIcon href="#">
-                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-              </SocialIcon>
-              <SocialIcon href="#">
-                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </SocialIcon>
-              <SocialIcon href="#">
-                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-              </SocialIcon>
-            </div>
-          </div>
+            <a href="#" className="btn-primary mt-7 h-11 rounded-full px-7 text-[13px]">
+              Sign up to get started
+            </a>
 
-          {/* Newsletter */}
-          <div className="max-w-sm w-full">
-            <p className="text-[14px] font-bold text-white mb-1">Stay in the loop</p>
-            <p className="text-[13px] text-white/40 mb-4">Get AI workforce insights, product updates, and use cases — weekly.</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                className="flex-1 h-11 rounded-xl bg-white/07 px-4 text-[13.5px] text-white placeholder-white/25 outline-none transition focus:ring-1 focus:ring-[#7F30D9]/40"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.09)" }}
-              />
-              <button
-                className="h-11 px-5 rounded-xl text-[13px] font-bold text-white transition-all duration-200 hover:opacity-90 shrink-0"
-                style={{ background: "linear-gradient(135deg, #366BFF, #7F30D9)" }}
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              <UtilityLink
+                icon={
+                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.5v11M5 8.5c2.8 0 4.9.5 7 2 2.1-1.5 4.2-2 7-2v10c-2.8 0-4.9.5-7 2-2.1-1.5-4.2-2-7-2v-10Z" />
+                  </svg>
+                }
               >
-                Subscribe
-              </button>
+                Learnhub
+              </UtilityLink>
+              <UtilityLink
+                icon={
+                  <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M18 13.5v-3a6 6 0 0 0-12 0v3m2 0H6.8A1.8 1.8 0 0 0 5 15.3v1.4c0 1 .8 1.8 1.8 1.8H8v-5Zm8 0h1.2c1 0 1.8.8 1.8 1.8v1.4c0 1-.8 1.8-1.8 1.8H16v-5Zm0 5c0 1.1-.9 2-2 2h-2" />
+                  </svg>
+                }
+              >
+                Support
+              </UtilityLink>
             </div>
           </div>
-        </motion.div>
 
-        {/* Link columns */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.12, ease }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 py-14 border-b border-white/06"
-        >
-          {Object.entries(links).map(([category, items]) => (
-            <div key={category}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/35 mb-4">
+          <div className="grid grid-cols-1 gap-9 sm:grid-cols-3 lg:gap-14">
+            {Object.entries(links).map(([category, items], colIndex) => (
+              <motion.div
+                key={category}
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.55, delay: 0.1 + colIndex * 0.06, ease }}
+              >
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#171A1F]">
                 {category}
               </p>
-              <ul className="flex flex-col gap-2.5">
-                {items.map((item) => (
-                  <li key={item}>
-                    <a
-                      href="#"
-                      className="text-[13.5px] text-white/45 transition-colors duration-150 hover:text-white/80"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                <ul className="flex flex-col gap-3">
+                  {items.map((item) => (
+                    <li key={item}>
+                      <a
+                        href="#"
+                        className="group relative text-[13.5px] font-medium text-[#55525B] transition-colors duration-200 hover:text-[#7F30D9]"
+                      >
+                        {item}
+                        <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#7F30D9]/55 transition-all duration-200 group-hover:w-full" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
 
-        {/* Bottom bar */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.22 }}
-          className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8"
+          transition={{ duration: 0.5, delay: 0.28 }}
+          className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-[rgba(15,23,42,0.10)] pt-8 sm:flex-row"
         >
-          <p className="text-[12.5px] text-white/25">
-            © 2026 One Realm, Inc. All rights reserved.
+          <p className="text-[12.5px] font-medium text-[#55525B]/75">
+            © 2026 ODIN AI. All rights reserved.
           </p>
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="text-[12px] text-white/30">All systems operational</span>
+          <div className="flex items-center gap-2">
+            {social.map((item) => (
+              <SocialIcon key={item.label} label={item.label}>
+                {item.icon}
+              </SocialIcon>
+            ))}
           </div>
         </motion.div>
-
       </div>
     </footer>
   );

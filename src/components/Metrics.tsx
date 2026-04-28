@@ -102,13 +102,13 @@ function StatCard({ stat, i }: { stat: typeof stats[0]; i: number }) {
             {({ countUpRef }) => (
               <span
                 ref={countUpRef}
-                className="text-[clamp(3rem,5vw,4.5rem)] font-black tracking-[-0.055em] gradient-text"
+                className="text-[clamp(3rem,5vw,4.5rem)] font-semibold tracking-[-0.055em] gradient-text"
               />
             )}
           </CountUp>
         )}
         <span
-          className="text-[clamp(1.8rem,3.2vw,3rem)] font-black tracking-tight gradient-text"
+          className="text-[clamp(1.8rem,3.2vw,3rem)] font-semibold tracking-tight gradient-text"
         >
           {stat.suffix}
         </span>
@@ -116,7 +116,7 @@ function StatCard({ stat, i }: { stat: typeof stats[0]; i: number }) {
 
       {/* Labels */}
       <div>
-        <p className="text-[15.5px] font-bold text-[#0a0a0a] leading-snug">
+        <p className="type-card-title text-[15.5px]">
           {stat.label}
         </p>
         <p className="text-[13px] text-[#55525B]/65 mt-1 leading-snug">{stat.sub}</p>
@@ -189,7 +189,7 @@ export default function Metrics() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.62, delay: 0.08, ease }}
-            className="text-[clamp(2rem,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+            className="type-section-title text-[#171A1F]"
           >
             Real results from{" "}
             <span className="gradient-text">real deployments</span>
@@ -198,7 +198,7 @@ export default function Metrics() {
             initial={{ opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed"
+            className="mt-4 type-section-copy"
           >
             Measured outcomes across 500+ teams who replaced manual work with
             Odin&apos;s AI workforce.

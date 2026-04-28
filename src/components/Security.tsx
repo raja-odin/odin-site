@@ -90,7 +90,7 @@ export default function Security() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.62, delay: 0.08, ease }}
-            className="text-[clamp(2rem,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+            className="type-section-title text-[#171A1F]"
           >
             Built for{" "}
             <span className="gradient-text">security-conscious</span>{" "}
@@ -100,7 +100,7 @@ export default function Security() {
             initial={{ opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed"
+            className="mt-4 type-section-copy"
           >
             Enterprise-grade infrastructure your security team can verify, control, and trust from day one.
           </motion.p>
@@ -136,8 +136,8 @@ export default function Security() {
             </div>
 
             <div className="text-center">
-              <h3 className="text-[20px] font-bold text-[#0a0a0a] tracking-tight">Security-first by design</h3>
-              <p className="mt-2 text-[14px] text-[#55525B] leading-relaxed">
+              <h3 className="type-card-title">Security-first by design</h3>
+              <p className="mt-2 type-card-copy">
                 Built from the ground up for enterprises that can&apos;t afford to compromise on security or compliance.
               </p>
             </div>
@@ -190,8 +190,8 @@ export default function Security() {
                   {f.icon}
                 </div>
                 <div>
-                  <p className="text-[14px] font-bold text-[#171A1F] leading-snug">{f.title}</p>
-                  <p className="text-[13px] text-[#55525B] mt-1 leading-snug">{f.desc}</p>
+                  <p className="text-[14px] font-semibold leading-snug text-[#171A1F]">{f.title}</p>
+                  <p className="mt-1 text-[13px] font-medium leading-snug text-[#55525B]">{f.desc}</p>
                 </div>
               </motion.div>
             ))}

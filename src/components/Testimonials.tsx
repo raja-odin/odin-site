@@ -103,7 +103,7 @@ export default function Testimonials() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.62, delay: 0.08, ease }}
-              className="text-[clamp(2rem,4vw,44px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+              className="type-section-title text-[#171A1F]"
             >
               Trusted by teams{" "}
               <span className="gradient-text">building the future</span>
@@ -162,13 +162,13 @@ export default function Testimonials() {
                 <StarRating count={t.stars} />
 
                 {/* Quote */}
-                <p className="text-[15px] text-[#171A1F] leading-relaxed font-medium flex-1">
+                <p className="type-card-copy flex-1 text-[#171A1F]">
                   &ldquo;{t.quote}&rdquo;
                 </p>
 
                 {/* Metric chip */}
                 <div
-                  className="self-start rounded-full px-3 py-1.5 text-[12px] font-bold"
+                  className="self-start rounded-full px-3 py-1.5 text-[12px] font-semibold tracking-[-0.01em]"
                   style={{ background: `${t.color}12`, color: t.color }}
                 >
                   {t.metric}
@@ -177,14 +177,14 @@ export default function Testimonials() {
                 {/* Author */}
                 <div className="flex items-center gap-3 pt-1 border-t border-[rgba(127,48,217,0.06)]">
                   <div
-                    className="h-9 w-9 rounded-full flex items-center justify-center text-[11px] font-black text-white shrink-0"
+                    className="h-9 w-9 rounded-full flex items-center justify-center text-[11px] font-semibold text-white shrink-0"
                     style={{ background: t.color }}
                   >
                     {t.initials}
                   </div>
                   <div>
-                    <p className="text-[13.5px] font-bold text-[#171A1F]">{t.name}</p>
-                    <p className="text-[12px] text-[#55525B]">{t.role}, {t.company}</p>
+                    <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-[#171A1F]">{t.name}</p>
+                    <p className="text-[12px] font-medium text-[#55525B]">{t.role}, {t.company}</p>
                   </div>
                 </div>
               </motion.div>

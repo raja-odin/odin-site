@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+import { BrandLogoFrame, BrandName, OdinCoreTile } from "./BrandIcons";
 
 const STEP_MS  = 5200;
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -46,8 +47,7 @@ function DescribePanel({ active }: { active: boolean }) {
     <div className="flex flex-col gap-5 p-6 h-full">
       {/* Header */}
       <div className="flex items-center gap-2.5">
-        <div className="h-7 w-7 rounded-lg flex items-center justify-center text-white text-xs font-black shrink-0"
-          style={{ background: "linear-gradient(135deg,#366BFF,#7F30D9)" }}>O</div>
+        <OdinCoreTile size={30} logoClassName="h-[52%] w-[52%]" />
         <span className="text-[13px] font-semibold text-[#55525B]">Odin AI · Describe your outcome</span>
         <motion.span animate={{ scale: [1,1.5,1] }} transition={{ duration: 1.8, repeat: Infinity }}
           className="ml-auto h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
@@ -56,8 +56,8 @@ function DescribePanel({ active }: { active: boolean }) {
       {/* Prompt box */}
       <div className="rounded-2xl p-4 min-h-[88px] flex flex-col gap-1.5"
         style={{ background: "rgba(127,48,217,0.04)", boxShadow: "inset 0 0 0 1.5px rgba(127,48,217,0.16)" }}>
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7F30D9]/60">What should your agent do?</p>
-        <p className="text-[15px] font-semibold text-[#0a0a0a] leading-snug">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7F30D9]/60">What should your agent do?</p>
+        <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#171A1F]">
           <TypingText text={PROMPT} active={active} />
         </p>
       </div>
@@ -106,13 +106,13 @@ function DescribePanel({ active }: { active: boolean }) {
 }
 
 // ─── Panel 2 · Build ──────────────────────────────────────────────────────────
-const TOOLS = [
-  { name:"Slack",  abbr:"Sl", color:"#4A154B", angle:-90  },
-  { name:"Gmail",  abbr:"Gm", color:"#EA4335", angle:-30  },
-  { name:"CRM",    abbr:"CR", color:"#00A1E0", angle: 30  },
-  { name:"Email",  abbr:"Em", color:"#0F9D58", angle: 90  },
-  { name:"Sheets", abbr:"Sh", color:"#F59E0B", angle: 150 },
-  { name:"Zapier", abbr:"Zp", color:"#FF4A00", angle: 210 },
+const TOOLS: { name: BrandName; angle: number }[] = [
+  { name:"slack",      angle:-90  },
+  { name:"gmail",      angle:-30  },
+  { name:"salesforce", angle: 30  },
+  { name:"email",      angle: 90  },
+  { name:"shopify",    angle: 150 },
+  { name:"zapier",     angle: 210 },
 ];
 const R_ORBIT = 95;
 const C_SIZE  = 280;
@@ -169,12 +169,7 @@ function BuildPanel({ active }: { active: boolean }) {
 
           {/* Center ODIN node */}
           <div className="absolute" style={{ left: cx, top: cy, transform: "translate(-50%,-50%)" }}>
-            <div className="relative">
-              <div className="h-14 w-14 rounded-2xl flex items-center justify-center text-white font-black text-xl"
-                style={{ background: "linear-gradient(135deg,#366BFF,#6A4DE9,#7F30D9)", boxShadow: "0 8px 28px -8px rgba(127,48,217,0.55)" }}>O</div>
-              <div className="absolute inset-0 rounded-2xl blur-2xl scale-[1.8] opacity-30"
-                style={{ background: "linear-gradient(135deg,#366BFF,#7F30D9)" }} />
-            </div>
+            <OdinCoreTile size={58} logoClassName="h-8 w-8" />
           </div>
 
           {/* Tool nodes */}
@@ -188,10 +183,7 @@ function BuildPanel({ active }: { active: boolean }) {
                 initial={{ scale:0, opacity:0 }}
                 animate={i < connected ? { scale:1, opacity:1 } : { scale:0, opacity:0 }}
                 transition={{ duration:0.32, ease }}>
-                <div className="h-10 w-10 rounded-xl flex items-center justify-center text-white text-[10px] font-black shadow-md"
-                  style={{ background: tool.color }}>
-                  {tool.abbr}
-                </div>
+                <BrandLogoFrame name={tool.name} size={42} />
               </motion.div>
             );
           })}
@@ -279,7 +271,7 @@ function ExecutePanel({ active }: { active: boolean }) {
           {[["127","Tasks done"],["3.2h","Time saved"],["100%","Accuracy"]].map(([val,label]) => (
             <div key={label} className="flex flex-col items-center rounded-xl py-3"
               style={{ background: "rgba(127,48,217,0.05)", boxShadow: "inset 0 0 0 1px rgba(127,48,217,0.08)" }}>
-              <span className="text-[19px] font-black text-[#7F30D9] tracking-tight leading-none">{val}</span>
+              <span className="text-[19px] font-semibold text-[#7F30D9] tracking-tight leading-none">{val}</span>
               <span className="text-[10px] text-[#55525B]/55 font-medium mt-0.5">{label}</span>
             </div>
           ))}
@@ -369,14 +361,14 @@ export default function HowItWorks() {
           </motion.p>
           <motion.h2 initial={{ opacity:0, y:20 }} animate={inView ? { opacity:1, y:0 } : {}}
             transition={{ duration:0.62, delay:0.08, ease }}
-            className="text-[clamp(2rem,4.5vw,52px)] font-bold tracking-[-0.035em] leading-[1.05] text-[#0a0a0a]">
+            className="type-section-title text-[#171A1F]">
             From idea{" "}
             <span className="gradient-text">to execution</span>{" "}
             in minutes
           </motion.h2>
           <motion.p initial={{ opacity:0, y:14 }} animate={inView ? { opacity:1, y:0 } : {}}
             transition={{ duration:0.6, delay:0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed">
+            className="mt-4 type-section-copy">
             Three steps. No engineers. Immediate impact.
           </motion.p>
         </div>
@@ -409,7 +401,7 @@ export default function HowItWorks() {
                   )}
 
                   <div className="flex items-center gap-3 mb-2.5">
-                    <div className="h-8 w-8 rounded-xl flex items-center justify-center text-[12px] font-black shrink-0 transition-all duration-300"
+                    <div className="h-8 w-8 rounded-xl flex items-center justify-center text-[12px] font-semibold shrink-0 transition-all duration-300"
                       style={{
                         background: isActive ? "linear-gradient(135deg,#366BFF,#7F30D9)" : "rgba(127,48,217,0.08)",
                         color: isActive ? "white" : "#7F30D9",
@@ -426,7 +418,7 @@ export default function HowItWorks() {
                     )}
                   </div>
 
-                  <h3 className={`text-[17px] font-bold tracking-[-0.02em] leading-snug transition-colors duration-300 ${isActive ? "text-[#0a0a0a]" : "text-[#55525B]"}`}>
+                  <h3 className={`type-card-title transition-colors duration-300 ${isActive ? "text-[#171A1F]" : "text-[#55525B]"}`}>
                     {step.heading}
                   </h3>
 
@@ -434,7 +426,7 @@ export default function HowItWorks() {
                     {isActive && (
                       <motion.p initial={{ opacity:0, height:0 }} animate={{ opacity:1, height:"auto" }}
                         exit={{ opacity:0, height:0 }} transition={{ duration:0.28, ease }}
-                        className="text-[13.5px] text-[#55525B] leading-relaxed mt-2 overflow-hidden">
+                        className="type-card-copy mt-2 overflow-hidden">
                         {step.body}
                       </motion.p>
                     )}

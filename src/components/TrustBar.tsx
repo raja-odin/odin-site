@@ -23,13 +23,6 @@ const logos = [
   { src: "https://framerusercontent.com/images/aw2cjA40snni40V9SneBTDy8DJU.svg?width=212&height=84", alt: "Trusted company logo 16" },
 ];
 
-const metrics = [
-  { value: "500+",    label: "Teams Deployed" },
-  { value: "10M+",   label: "Tasks Automated" },
-  { value: "99.9%",  label: "Uptime SLA" },
-  { value: "< 7 days", label: "Time to Deploy" },
-];
-
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
 export default function TrustBar() {
@@ -47,54 +40,44 @@ export default function TrustBar() {
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
 
-        {/* Label */}
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="section-label text-center mb-8 opacity-50"
-        >
-          Trusted by teams transforming how work gets done
-        </motion.p>
-
-        {/* Metric cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-          {metrics.map((m, i) => (
-            <motion.div
-              key={m.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.55, delay: i * 0.09, ease }}
-              className="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-4 py-5 text-center"
-              style={{
-                boxShadow:
-                  "0 10px 28px -28px rgba(23,26,31,0.3), inset 0 0 0 1px rgba(127,48,217,0.07)",
-              }}
-            >
-              <span className="text-[clamp(1.5rem,2.8vw,2.25rem)] font-bold tracking-[-0.04em] text-[#0a0a0a]">
-                {m.value}
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#55525B]/65">
-                {m.label}
-              </span>
-            </motion.div>
-          ))}
+        {/* Title — same pattern as Integrations / Testimonials (eyebrow + dual-color headline) */}
+        <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="section-label mb-4 sm:mb-5"
+          >
+            Partners
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.62, delay: 0.08, ease }}
+            className="type-section-title text-[#171A1F]"
+          >
+            Trusted by teams transforming{" "}
+            <span className="gradient-text">how work gets done</span>
+          </motion.h2>
         </div>
 
         {/* Divider */}
-        <div className="w-full h-px mb-8" style={{ background: "linear-gradient(to right, transparent, rgba(127,48,217,0.12), transparent)" }} />
+        <div
+          className="mb-6 h-px w-full sm:mb-8"
+          style={{ background: "linear-gradient(to right, transparent, rgba(127,48,217,0.12), transparent)" }}
+        />
 
         {/* Logo marquee */}
         <div className="overflow-hidden">
-          <div className="marquee-track flex w-max items-center gap-7">
+          <div className="marquee-track flex w-max items-center gap-9 md:gap-11">
             {[...logos, ...logos].map((logo, i) => (
               <Image
                 key={i}
                 src={logo.src}
                 alt={logo.alt}
-                width={220}
-                height={48}
-                className="shrink-0 h-10 w-auto object-contain opacity-100 transition-transform duration-300 hover:scale-[1.03]"
+                width={320}
+                height={72}
+                className="shrink-0 h-14 w-auto object-contain opacity-100 transition-transform duration-300 hover:scale-[1.03] md:h-16"
                 unoptimized
               />
             ))}

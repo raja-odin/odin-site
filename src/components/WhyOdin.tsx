@@ -87,7 +87,7 @@ export default function WhyOdin() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.62, delay: 0.08, ease }}
-            className="text-[clamp(2rem,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+            className="type-section-title text-[#171A1F]"
           >
             Why teams{" "}
             <span className="gradient-text">choose Odin</span>
@@ -96,7 +96,7 @@ export default function WhyOdin() {
             initial={{ opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed"
+            className="mt-4 type-section-copy"
           >
             Modern businesses are drowning in tools and manual work. Odin replaces the chaos with a single AI workforce that executes.
           </motion.p>

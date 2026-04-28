@@ -180,7 +180,7 @@ export default function UseCases() {
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.62, delay: 0.08, ease }}
-            className="text-[clamp(2rem,4vw,48px)] font-bold tracking-[-0.03em] leading-[1.07] text-[#0a0a0a]"
+            className="type-section-title text-[#171A1F]"
           >
             Odin works across{" "}
             <span className="gradient-text">your entire org</span>
@@ -189,7 +189,7 @@ export default function UseCases() {
             initial={{ opacity: 0, y: 14 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.16, ease }}
-            className="mt-4 text-[17px] text-[#55525B] leading-relaxed"
+            className="mt-4 type-section-copy"
           >
             From sales to IT, Odin deploys AI agents that execute real work across every department.
           </motion.p>
@@ -238,7 +238,7 @@ export default function UseCases() {
             >
               {/* Big metric */}
               <div className="mb-6 inline-flex flex-col">
-                <span className="text-[clamp(2.4rem,5vw,3.8rem)] font-black tracking-[-0.05em] leading-none gradient-text">
+                <span className="text-[clamp(2.4rem,5vw,3.8rem)] font-semibold tracking-[-0.05em] leading-none gradient-text">
                   {c.metric}
                 </span>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#7F30D9]/60 mt-1">
@@ -246,10 +246,10 @@ export default function UseCases() {
                 </span>
               </div>
 
-              <h3 className="text-[22px] font-bold tracking-[-0.025em] text-[#0a0a0a] leading-snug mb-3">
+              <h3 className="type-card-title mb-3">
                 {c.heading}
               </h3>
-              <p className="text-[15px] text-[#55525B] leading-relaxed mb-6">{c.desc}</p>
+              <p className="type-card-copy mb-6">{c.desc}</p>
 
               <div className="flex flex-col gap-2.5">
                 {c.outcomes.map((o) => (
