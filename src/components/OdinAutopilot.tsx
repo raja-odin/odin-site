@@ -126,59 +126,6 @@ function FloatingSparkles({ reduced }: { reduced: boolean }) {
   );
 }
 
-function BottomConnector() {
-  return (
-    <div className="pointer-events-none relative mt-16 h-24 w-full overflow-hidden sm:mt-20">
-      <svg
-        className="absolute bottom-0 left-1/2 h-full w-[min(100%,900px)] -translate-x-1/2 text-[#7F30D9]/20"
-        viewBox="0 0 900 96"
-        preserveAspectRatio="xMidYMax meet"
-        aria-hidden
-      >
-        <defs>
-          <linearGradient id="autopilot-connector-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgb(127,48,217)" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="rgb(54,107,255)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <motion.path
-          d="M120 8 L120 40 Q120 72 450 88 Q780 72 780 40 L780 8"
-          fill="none"
-          stroke="url(#autopilot-connector-grad)"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 1.2, ease }}
-        />
-        <motion.path
-          d="M300 0 L300 36 M600 0 L600 36 M450 20 L450 88"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="4 6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.45 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.35, duration: 0.8 }}
-        />
-      </svg>
-      <motion.div
-        className="absolute bottom-1 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1"
-        initial={{ opacity: 0, y: -6 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.9, duration: 0.5 }}
-      >
-        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#55525B]/45">
-          How it works
-        </span>
-        <div className="h-6 w-px bg-gradient-to-b from-[rgba(127,48,217,0.35)] to-transparent" />
-      </motion.div>
-    </div>
-  );
-}
-
 export default function OdinAutopilot() {
   const sectionRef = useRef<HTMLElement>(null);
   const manualCardRef = useRef<HTMLDivElement>(null);
@@ -220,9 +167,12 @@ export default function OdinAutopilot() {
   useEffect(() => {
     if (!inView || reduceMotion) {
       if (inView && reduceMotion) {
-        setTyped(PROMPT);
-        setActiveChips(STATUS_CHIPS.length);
-        setAutoTimerDone(true);
+        const reducedTimer = window.setTimeout(() => {
+          setTyped(PROMPT);
+          setActiveChips(STATUS_CHIPS.length);
+          setAutoTimerDone(true);
+        }, 0);
+        return () => window.clearTimeout(reducedTimer);
       }
       return;
     }
@@ -272,20 +222,10 @@ export default function OdinAutopilot() {
       className="relative isolate w-full overflow-hidden px-4 sm:px-6 lg:px-10"
       style={{
         paddingTop: "120px",
-        paddingBottom: "120px",
+        paddingBottom: "88px",
         background: "#F8FAFC",
       }}
     >
-      {/* Top transition from Partners */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f9f7ff]/90 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(127,48,217,0.18)] to-transparent"
-        aria-hidden
-      />
-
       {/* Cursor-following radial glow */}
       <motion.div
         className="pointer-events-none absolute h-[min(85vw,720px)] w-[min(85vw,720px)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-[100px]"
@@ -613,7 +553,6 @@ export default function OdinAutopilot() {
           </div>
         </div>
 
-        <BottomConnector />
       </div>
     </section>
   );

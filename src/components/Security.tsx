@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
@@ -160,12 +161,26 @@ export default function Security() {
               ))}
             </div>
 
-            <a href="#" className="btn-primary group text-center">
-              Security Documentation
-              <svg className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.28, ease }}
+              whileHover={{ y: -3, scale: 1.01 }}
+              className="mx-auto mt-1 flex w-full max-w-[284px] items-center justify-center rounded-2xl bg-white px-6 py-4"
+              style={{
+                boxShadow:
+                  "0 18px 44px -32px rgba(127,48,217,0.38), inset 0 0 0 1px rgba(127,48,217,0.12)",
+              }}
+            >
+              <Image
+                src="https://framerusercontent.com/images/zV2O5s9nfQX5mpCcJ2GdDEIgRuo.svg?width=320&height=48"
+                alt="Security and compliance trust certifications"
+                width={320}
+                height={48}
+                className="h-auto w-full max-w-[240px]"
+                unoptimized
+              />
+            </motion.div>
           </motion.div>
 
           {/* Right: feature cards grid */}

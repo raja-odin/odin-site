@@ -127,10 +127,6 @@ export default function Footer() {
       }}
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(127,48,217,0.16)] to-transparent"
-        aria-hidden
-      />
-      <div
         className="pointer-events-none absolute left-1/2 top-16 h-[360px] w-[760px] -translate-x-1/2 rounded-full opacity-70 blur-[110px]"
         style={{ background: "radial-gradient(circle, rgba(127,48,217,0.10) 0%, rgba(54,107,255,0.05) 42%, transparent 70%)" }}
         aria-hidden

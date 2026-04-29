@@ -13,33 +13,15 @@ import Security      from "@/components/Security";
 import FinalCTA      from "@/components/FinalCTA";
 import Footer        from "@/components/Footer";
 
-// ─── Asymmetric curve divider ─────────────────────────────────────────────────
-//
-// Each variant is an SVG path inside a viewBox of "0 0 1440 {height}".
-// The path fills the FROM color in a curved shape over the TO-colored background,
-// producing a smooth asymmetric wave at every section boundary.
-//
-// Coordinate system (y increases downward):
-//   y=0   → top of divider strip
-//   y=H   → bottom of divider strip
+// ─── Shared section-bottom curve divider ──────────────────────────────────────
+// One divider per boundary. The wrapper keeps the previous section color behind
+// the curve; the SVG fill is always the next section color.
+type Variant = "sweep-right" | "sweep-left" | "ribbon";
 
-type Variant = "sweep-right" | "sweep-left" | "ribbon" | "swell" | "double";
-
-// All paths use viewBox height 100 (see Curve). Coordinates MUST stay in y∈[0,100] so
-// nothing clips when the SVG is scaled — previously control points used y>height (e.g.
-// 88 in an 80px-tall box), which caused seams and white gaps from the page background.
-// The filled region is the "from" color; the div background is the "to" color.
 const PATHS: Record<Variant, string> = {
-  // Asymmetric: left side drops lower, right side lifts higher → wave tilts right
-  "sweep-right": "M0,0 L1440,0 L1440,32 C920,96 500,10 0,68 Z",
-  // Mirror: right drops, left lifts → wave tilts left
-  "sweep-left":  "M0,0 L1440,0 L1440,68 C940,10 520,96 0,32 Z",
-  // Gentle S-curve with a slight rightward lean
-  "ribbon":      "M0,0 L1440,0 L1440,48 C1060,96 380,38 0,58 Z",
-  // Strong symmetric arch — dramatic transitions
-  "swell":       "M0,0 L1440,0 L1440,92 C1120,8 320,8 0,92 Z",
-  // Double wave — two-peak rhythm
-  "double":      "M0,0 L1440,0 L1440,48 C1200,96 960,12 720,50 C480,96 240,12 0,48 Z",
+  "sweep-right": "M0,18 C380,28 840,8 1440,16 L1440,100 L0,100 Z",
+  "sweep-left": "M0,16 C520,8 980,28 1440,18 L1440,100 L0,100 Z",
+  "ribbon": "M0,17 C420,22 760,12 1440,16 L1440,100 L0,100 Z",
 };
 
 const CURVE_VIEW_H = 100;
@@ -48,7 +30,7 @@ function Curve({
   from,
   to,
   variant = "ribbon",
-  height = 80,
+  height = 28,
 }: {
   from: string;
   to: string;
@@ -59,9 +41,9 @@ function Curve({
     <div
       className="relative z-[1] w-full"
       style={{
-        background: to,
-        // Pull up over the previous block to kill subpixel hairlines (main bg is white).
-        marginTop: -3,
+        background: from,
+        marginTop: -1,
+        marginBottom: -1,
         lineHeight: 0,
       }}
     >
@@ -71,7 +53,7 @@ function Curve({
         style={{ display: "block", width: "100%", height, verticalAlign: "top" }}
         aria-hidden="true"
       >
-        <path d={PATHS[variant]} fill={from} />
+        <path d={PATHS[variant]} fill={to} />
       </svg>
     </div>
   );
@@ -101,63 +83,51 @@ export default function Home() {
 
       <Hero />
 
-      {/* Hero bottom matches gradient end (#edf6ff); TrustBar top is #fff */}
-      <Curve from="#edf6ff" to="#ffffff" variant="sweep-right" height={80} />
+      <Curve from="#edf6ff" to="#ffffff" variant="sweep-right" />
 
       <TrustBar />
 
-      {/* TrustBar (lavender-tint bottom) → Odin Autopilot (#F8FAFC) */}
-      <Curve from="#f9f7ff" to="#F8FAFC" variant="ribbon" height={72} />
+      <Curve from="#f9f7ff" to="#F8FAFC" variant="ribbon" />
 
       <OdinAutopilot />
 
-      {/* Odin Autopilot → How It Works (top lavender) */}
-      <Curve from="#F8FAFC" to="#fafbff" variant="sweep-left" height={72} />
+      <Curve from="#F8FAFC" to="#fafbff" variant="sweep-left" />
 
       <HowItWorks />
 
-      {/* HowItWorks (light blue) → StickyProcess (white top) */}
-      <Curve from="#edf4ff" to="#ffffff" variant="ribbon" height={72} />
+      <Curve from="#edf4ff" to="#ffffff" variant="ribbon" />
 
       <StickyProcess />
 
-      {/* StickyProcess (lavender-blue) → Features (lavender) */}
-      <Curve from="#edf6ff" to="#f7f3ff" variant="sweep-right" height={80} />
+      <Curve from="#edf6ff" to="#f7f3ff" variant="sweep-right" />
 
       <Features />
 
-      {/* Features (lavender) → UseCases (white) */}
-      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-left" height={80} />
+      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-left" />
 
       <UseCases />
 
-      {/* UseCases (white) → Integrations (light blue) */}
-      <Curve from="#ffffff" to="#edf6ff" variant="sweep-right" height={80} />
+      <Curve from="#ffffff" to="#edf6ff" variant="sweep-right" />
 
       <Integrations />
 
-      {/* Integrations (light blue) → Metrics (soft lavender-blue) */}
-      <Curve from="#edf6ff" to="#fafbff" variant="sweep-left" height={80} />
+      <Curve from="#edf6ff" to="#fafbff" variant="sweep-left" />
 
       <Metrics />
 
-      {/* Metrics (soft lavender-blue) → Testimonials (white) */}
-      <Curve from="#edf5ff" to="#ffffff" variant="ribbon" height={72} />
+      <Curve from="#edf5ff" to="#ffffff" variant="ribbon" />
 
       <Testimonials />
 
-      {/* Testimonials (white) → Security (lavender) */}
-      <Curve from="#ffffff" to="#f7f3ff" variant="ribbon" height={72} />
+      <Curve from="#ffffff" to="#f7f3ff" variant="ribbon" />
 
       <Security />
 
-      {/* Security (lavender) → FinalCTA (soft white-lavender) */}
-      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-right" height={72} />
+      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-right" />
 
       <FinalCTA />
 
-      {/* FinalCTA (soft lavender-blue) → Footer (premium light) */}
-      <Curve from="#eef5ff" to="#ffffff" variant="ribbon" height={72} />
+      <Curve from="#eef5ff" to="#ffffff" variant="ribbon" />
 
       <Footer />
 

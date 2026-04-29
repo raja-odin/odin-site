@@ -32,10 +32,9 @@ export default function TrustBar() {
   return (
     <section
       ref={ref}
-      className="w-full border-y py-12"
+      className="w-full py-12"
       style={{
         background: "linear-gradient(to bottom, #ffffff 0%, #f9f7ff 100%)",
-        borderColor: "rgba(127,48,217,0.07)",
       }}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">

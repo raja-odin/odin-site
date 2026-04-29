@@ -11,7 +11,10 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 function TypingText({ text, speed = 36, active }: { text: string; speed?: number; active: boolean }) {
   const [idx, setIdx] = useState(0);
   useEffect(() => {
-    if (!active) { setIdx(0); return; }
+    if (!active) {
+      const reset = setTimeout(() => setIdx(0), 0);
+      return () => clearTimeout(reset);
+    }
     const id = setInterval(() => setIdx(i => Math.min(i + 1, text.length)), speed);
     return () => clearInterval(id);
   }, [text, speed, active]);
@@ -37,7 +40,10 @@ const CHECKS = ["Request understood", "Scope defined", "Agent ready to build"];
 function DescribePanel({ active }: { active: boolean }) {
   const [phase, setPhase] = useState<"typing" | "tags" | "checks">("typing");
   useEffect(() => {
-    if (!active) { setPhase("typing"); return; }
+    if (!active) {
+      const reset = setTimeout(() => setPhase("typing"), 0);
+      return () => clearTimeout(reset);
+    }
     const t1 = setTimeout(() => setPhase("tags"),   PROMPT.length * 36 + 350);
     const t2 = setTimeout(() => setPhase("checks"), PROMPT.length * 36 + 1100);
     return () => { clearTimeout(t1); clearTimeout(t2); };
@@ -121,7 +127,13 @@ function BuildPanel({ active }: { active: boolean }) {
   const [connected, setConnected] = useState(0);
   const [done, setDone] = useState(false);
   useEffect(() => {
-    if (!active) { setConnected(0); setDone(false); return; }
+    if (!active) {
+      const reset = setTimeout(() => {
+        setConnected(0);
+        setDone(false);
+      }, 0);
+      return () => clearTimeout(reset);
+    }
     const ids = TOOLS.map((_, i) =>
       setTimeout(() => setConnected(c => Math.max(c, i + 1)), i * 430 + 350)
     );
@@ -219,7 +231,10 @@ const FEED = [
 function ExecutePanel({ active }: { active: boolean }) {
   const [visible, setVisible] = useState(0);
   useEffect(() => {
-    if (!active) { setVisible(0); return; }
+    if (!active) {
+      const reset = setTimeout(() => setVisible(0), 0);
+      return () => clearTimeout(reset);
+    }
     const ids = FEED.map((_, i) => setTimeout(() => setVisible(v => Math.max(v, i + 1)), i * 480 + 200));
     return () => ids.forEach(clearTimeout);
   }, [active]);
