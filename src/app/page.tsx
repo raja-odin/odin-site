@@ -12,52 +12,7 @@ import Testimonials  from "@/components/Testimonials";
 import Security      from "@/components/Security";
 import FinalCTA      from "@/components/FinalCTA";
 import Footer        from "@/components/Footer";
-
-// ─── Shared section-bottom curve divider ──────────────────────────────────────
-// One divider per boundary. The wrapper keeps the previous section color behind
-// the curve; the SVG fill is always the next section color.
-type Variant = "sweep-right" | "sweep-left" | "ribbon";
-
-const PATHS: Record<Variant, string> = {
-  "sweep-right": "M0,18 C380,28 840,8 1440,16 L1440,100 L0,100 Z",
-  "sweep-left": "M0,16 C520,8 980,28 1440,18 L1440,100 L0,100 Z",
-  "ribbon": "M0,17 C420,22 760,12 1440,16 L1440,100 L0,100 Z",
-};
-
-const CURVE_VIEW_H = 100;
-
-function Curve({
-  from,
-  to,
-  variant = "ribbon",
-  height = 28,
-}: {
-  from: string;
-  to: string;
-  variant?: Variant;
-  height?: number;
-}) {
-  return (
-    <div
-      className="relative z-[1] w-full"
-      style={{
-        background: from,
-        marginTop: -1,
-        marginBottom: -1,
-        lineHeight: 0,
-      }}
-    >
-      <svg
-        viewBox={`0 0 1440 ${CURVE_VIEW_H}`}
-        preserveAspectRatio="none"
-        style={{ display: "block", width: "100%", height, verticalAlign: "top" }}
-        aria-hidden="true"
-      >
-        <path d={PATHS[variant]} fill={to} />
-      </svg>
-    </div>
-  );
-}
+import SectionCurve  from "@/components/SectionCurve";
 
 // ─── Section background reference (approximate bottom-edge color) ─────────────
 //
@@ -83,51 +38,51 @@ export default function Home() {
 
       <Hero />
 
-      <Curve from="#edf6ff" to="#ffffff" variant="sweep-right" />
+      <SectionCurve from="#edf6ff" to="#ffffff" variant="sweep-right" />
 
       <TrustBar />
 
-      <Curve from="#f9f7ff" to="#F8FAFC" variant="ribbon" />
+      <SectionCurve from="#f9f7ff" to="#F8FAFC" variant="ribbon" />
 
       <OdinAutopilot />
 
-      <Curve from="#F8FAFC" to="#fafbff" variant="sweep-left" />
+      <SectionCurve from="#F8FAFC" to="#fafbff" variant="sweep-left" />
 
       <HowItWorks />
 
-      <Curve from="#edf4ff" to="#ffffff" variant="ribbon" />
+      <SectionCurve from="#edf4ff" to="#ffffff" variant="ribbon" />
 
       <StickyProcess />
 
-      <Curve from="#edf6ff" to="#f7f3ff" variant="sweep-right" />
+      <SectionCurve from="#edf6ff" to="#f7f3ff" variant="sweep-right" />
 
       <Features />
 
-      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-left" />
+      <SectionCurve from="#f7f3ff" to="#ffffff" variant="sweep-left" />
 
       <UseCases />
 
-      <Curve from="#ffffff" to="#edf6ff" variant="sweep-right" />
+      <SectionCurve from="#ffffff" to="#edf6ff" variant="sweep-right" />
 
       <Integrations />
 
-      <Curve from="#edf6ff" to="#fafbff" variant="sweep-left" />
+      <SectionCurve from="#edf6ff" to="#fafbff" variant="sweep-left" />
 
       <Metrics />
 
-      <Curve from="#edf5ff" to="#ffffff" variant="ribbon" />
+      <SectionCurve from="#edf5ff" to="#ffffff" variant="ribbon" />
 
       <Testimonials />
 
-      <Curve from="#ffffff" to="#f7f3ff" variant="ribbon" />
+      <SectionCurve from="#ffffff" to="#f7f3ff" variant="ribbon" />
 
       <Security />
 
-      <Curve from="#f7f3ff" to="#ffffff" variant="sweep-right" />
+      <SectionCurve from="#f7f3ff" to="#ffffff" variant="sweep-right" />
 
       <FinalCTA />
 
-      <Curve from="#eef5ff" to="#ffffff" variant="ribbon" />
+      <SectionCurve from="#eef5ff" to="#ffffff" variant="ribbon" />
 
       <Footer />
 
