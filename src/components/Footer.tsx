@@ -29,6 +29,8 @@ const links: Record<string, FooterLink[]> = {
     { label: "Partners", href: "#" },
     { label: "Updates", href: "#" },
     { label: "FAQ", href: "/faq" },
+    { label: "FAQ New", href: "/faq-new" },
+    { label: "FAQ New 2", href: "/faq-new-2" },
     { label: "Benchmarking", href: "/competitive-benchmarking" },
   ],
   Alternatives: [
