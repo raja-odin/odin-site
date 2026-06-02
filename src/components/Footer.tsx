@@ -1,39 +1,50 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import Logo from "./Logo";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
-const links = {
+type FooterLink = { label: string; href: string };
+
+const links: Record<string, FooterLink[]> = {
   Features: [
-    "On Premise",
-    "Chat Support",
-    "Automator",
-    "Agents",
-    "AI Notetaker",
-    "Knowledge Base",
-    "Chatbot Builder",
-    "Conversational AI",
+    { label: "On Premise", href: "#" },
+    { label: "Chat Support", href: "#" },
+    { label: "Automator", href: "#" },
+    { label: "Agents", href: "#" },
+    { label: "AI Notetaker", href: "#" },
+    { label: "Knowledge Base", href: "#" },
+    { label: "Chatbot Builder", href: "#" },
+    { label: "Conversational AI", href: "#" },
   ],
   Resources: [
-    "Blog",
-    "Case Studies",
-    "Guides",
-    "APIs",
-    "Pricing",
-    "Partners",
-    "Updates",
+    { label: "Blog", href: "#" },
+    { label: "Case Studies", href: "#" },
+    { label: "Guides", href: "#" },
+    { label: "APIs", href: "#" },
+    { label: "Pricing", href: "#" },
+    { label: "Partners", href: "#" },
+    { label: "Updates", href: "#" },
+    { label: "FAQ", href: "/faq" },
+    { label: "FAQ New", href: "/faq-new" },
+    { label: "FAQ New 2", href: "/faq-new-2" },
+    { label: "Benchmarking", href: "/competitive-benchmarking" },
+  ],
+  Alternatives: [
+    { label: "UiPath Alternative", href: "/alternatives/uipath" },
+    { label: "Zapier Alternative", href: "/alternatives/zapier" },
   ],
   Company: [
-    "Home",
-    "Contact Us",
-    "Privacy Policy",
-    "Terms of Service",
-    "Cookie Policy",
-    "Careers",
-    "DPA",
+    { label: "Home", href: "/" },
+    { label: "Contact Us", href: "#" },
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+    { label: "Cookie Policy", href: "#" },
+    { label: "Careers", href: "#" },
+    { label: "DPA", href: "#" },
   ],
 };
 
@@ -168,7 +179,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-9 sm:grid-cols-3 lg:gap-14">
+          <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
             {Object.entries(links).map(([category, items], colIndex) => (
               <motion.div
                 key={category}
@@ -181,14 +192,24 @@ export default function Footer() {
               </p>
                 <ul className="flex flex-col gap-3">
                   {items.map((item) => (
-                    <li key={item}>
-                      <a
-                        href="#"
-                        className="group relative text-[13.5px] font-medium text-[#55525B] transition-colors duration-200 hover:text-[#7F30D9]"
-                      >
-                        {item}
-                        <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#7F30D9]/55 transition-all duration-200 group-hover:w-full" />
-                      </a>
+                    <li key={item.label}>
+                      {item.href.startsWith("/") ? (
+                        <Link
+                          href={item.href}
+                          className="group relative text-[13.5px] font-medium text-[#55525B] transition-colors duration-200 hover:text-[#7F30D9]"
+                        >
+                          {item.label}
+                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#7F30D9]/55 transition-all duration-200 group-hover:w-full" />
+                        </Link>
+                      ) : (
+                        <a
+                          href={item.href}
+                          className="group relative text-[13.5px] font-medium text-[#55525B] transition-colors duration-200 hover:text-[#7F30D9]"
+                        >
+                          {item.label}
+                          <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#7F30D9]/55 transition-all duration-200 group-hover:w-full" />
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
